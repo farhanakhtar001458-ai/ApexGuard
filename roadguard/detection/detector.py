@@ -62,14 +62,26 @@ def nms(boxes: np.ndarray, scores: np.ndarray, iou_thr: float) -> list[int]:
     return keep
 
 
-def decode_yolov8(output: np.ndarray, conf_thr: float, iou_thr: float) -> np.ndarray:
-    """Decode [1,84,8400] raw output → (N,6) [x1,y1,x2,y2,conf,cls] in letterboxed coords."""
+def decode_yolov8(
+    output: np.ndarray,
+    conf_thr: float,
+    iou_thr: float,
+    supported_cls_ids: Optional[set[int]] = None,
+) -> np.ndarray:
+    """Decode YOLOv8 output, optionally limiting NMS to supported class IDs.
+
+    Class argmax and confidence are still computed across all model classes first;
+    filtering happens afterwards so supported detections retain identical semantics.
+    """
     pred = output[0]  # (84, 8400)
     boxes = pred[:4].T          # (8400, 4) cx,cy,w,h
     scores = pred[4:].T         # (8400, 80)
     cls_ids = scores.argmax(axis=1)
     conf = scores[np.arange(scores.shape[0]), cls_ids]
     mask = conf > conf_thr
+    if supported_cls_ids is not None:
+        # Preserve the model-wide argmax, but avoid NMS for classes RoadGuard cannot use.
+        mask &= np.isin(cls_ids, tuple(supported_cls_ids))
     if not mask.any():
         return np.zeros((0, 6), dtype=np.float32)
     boxes, conf, cls_ids = boxes[mask], conf[mask], cls_ids[mask]
@@ -154,7 +166,10 @@ class YoloV8Detector:
         t0 = time.perf_counter()
         (raw,) = self._session.run(None, {self._input_name: x})
         self.last_infer_ms = (time.perf_counter() - t0) * 1000.0
-        dets = decode_yolov8(raw, self.conf_threshold, self.iou_threshold)
+        dets = decode_yolov8(
+            raw, self.conf_threshold, self.iou_threshold,
+            supported_cls_ids=set(self.class_map),
+        )
         results: list[Detection] = []
         for x1, y1, x2, y2, conf, cls_id in dets:
             rg_cls = self.class_map.get(int(cls_id))
