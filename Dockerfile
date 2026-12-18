@@ -31,6 +31,7 @@ RUN npm run build
 FROM base AS runtime
 COPY roadguard/ ./roadguard/
 COPY scripts/ ./scripts/
+COPY models/coco_classes.json ./models/coco_classes.json
 COPY research/ ./research/
 COPY project_memory/ ./project_memory/
 COPY README.md AGENTS.md ARCHITECTURE.md API_DOCUMENTATION.md DATABASE_SCHEMA.md \
@@ -38,8 +39,11 @@ COPY README.md AGENTS.md ARCHITECTURE.md API_DOCUMENTATION.md DATABASE_SCHEMA.md
      TESTING.md ROADMAP.md .env.example ./
 COPY --from=frontend /fe/dist ./frontend/dist
 
-# weights are runtime artifacts: mount as a volume or run scripts/fetch_models.sh
-RUN mkdir -p /app/data /app/models /app/data/evidence /app/data/uploads
+# Fetch the pinned baseline ONNX model at image build time so free Render
+# instances do not depend on ephemeral runtime downloads.
+RUN bash scripts/fetch_models.sh \
+    && python -c "import onnxruntime as ort; ort.InferenceSession('/app/models/yolov8n.onnx', providers=['CPUExecutionProvider'])" \
+    && mkdir -p /app/data /app/data/evidence /app/data/uploads
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
