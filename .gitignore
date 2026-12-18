@@ -1,0 +1,43 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Model weights (fetched via scripts/fetch_models.sh)
+models/*.onnx
+models/*.pt
+models/*.torchscript
+
+# Runtime data: uploads, database, generated videos, exports
+data/
+uploads/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Test fixtures / generated imagery (fetched or generated, not committed)
+image-search/
+fixtures/
+evaluation/results/*.csv
+evaluation/results/*.json
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Logs & env
+*.log
+logs/
+.env
+.env.local
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

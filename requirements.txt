@@ -1,0 +1,24 @@
+# RoadGuard AI — Python backend dependencies (Python 3.11+)
+# Core scientific stack
+numpy>=1.26,<3
+opencv-python-headless>=4.9
+onnxruntime>=1.17
+
+# Backend
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+pydantic>=2.7
+pydantic-settings>=2.3
+python-multipart>=0.0.9
+python-dotenv>=1.0
+aiofiles>=23.2
+websockets>=12.0
+
+# System introspection (real metrics, no fabrication)
+psutil>=5.9
+
+# Testing
+pytest>=8.2
+pytest-asyncio>=0.23
+httpx>=0.27
