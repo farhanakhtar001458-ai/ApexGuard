@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     det_conf_threshold: float = 0.35
     det_iou_threshold: float = 0.45
     det_input_size: int = 640
+    # CPU inference tuning; override with ROADGUARD_DET_INTRA_OP_THREADS / ROADGUARD_DET_INTER_OP_THREADS.
+    det_intra_op_threads: int = 1
+    det_inter_op_threads: int = 1
+    opencv_threads: int = 1
     baseline_classes: tuple[str, ...] = (
         "person", "bicycle", "car", "motorcycle", "bus", "truck",
     )
