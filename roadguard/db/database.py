@@ -1,7 +1,7 @@
 """Database engine, session management, retention purge.
 
-SQLite in WAL mode: concurrent readers (API) + single writer (analysis jobs).
-The database file lives in data/ — restarting the app never loses history.
+SQLite WAL remains the local/test default. Set ROADGUARD_DATABASE_URL to use a
+managed PostgreSQL database such as Neon in deployed environments.
 """
 
 from __future__ import annotations
@@ -25,24 +25,39 @@ _engine: Engine | None = None
 _SessionFactory: sessionmaker | None = None
 
 
+def _database_url() -> str:
+    """Return configured PostgreSQL URL or the backwards-compatible SQLite URL."""
+    if not settings.database_url:
+        return f"sqlite:///{settings.db_path}"
+    url = settings.database_url.strip()
+    # Neon connection strings commonly use postgresql://; explicitly select
+    # psycopg 3 because requirements install psycopg[binary], not psycopg2.
+    if url.startswith("postgres://"):
+        url = "postgresql://" + url[len("postgres://"):]
+    if url.startswith("postgresql://"):
+        url = "postgresql+psycopg://" + url[len("postgresql://"):]
+    return url
+
+
 def get_engine() -> Engine:
     global _engine, _SessionFactory
     if _engine is None:
         ensure_dirs()
-        url = f"sqlite:///{settings.db_path}"
-        _engine = create_engine(
-            url,
-            connect_args={"check_same_thread": False, "timeout": 30},
-            future=True,
-        )
+        url = _database_url()
+        is_sqlite = url.startswith("sqlite")
+        engine_options: dict = {"future": True, "pool_pre_ping": not is_sqlite}
+        if is_sqlite:
+            engine_options["connect_args"] = {"check_same_thread": False, "timeout": 30}
+        _engine = create_engine(url, **engine_options)
 
-        @event.listens_for(_engine, "connect")
-        def _set_pragmas(dbapi_conn, _rec):  # noqa: ANN001
-            cur = dbapi_conn.cursor()
-            cur.execute("PRAGMA journal_mode=WAL")
-            cur.execute("PRAGMA synchronous=NORMAL")
-            cur.execute("PRAGMA foreign_keys=ON")
-            cur.close()
+        if is_sqlite:
+            @event.listens_for(_engine, "connect")
+            def _set_pragmas(dbapi_conn, _rec):  # noqa: ANN001
+                cur = dbapi_conn.cursor()
+                cur.execute("PRAGMA journal_mode=WAL")
+                cur.execute("PRAGMA synchronous=NORMAL")
+                cur.execute("PRAGMA foreign_keys=ON")
+                cur.close()
 
         _SessionFactory = sessionmaker(bind=_engine, autoflush=False, expire_on_commit=False)
     return _engine
@@ -55,9 +70,9 @@ def get_session_factory() -> sessionmaker:
 
 
 def init_db() -> None:
-    """Create tables if they don't exist (idempotent)."""
+    """Create missing tables idempotently; preserve existing rows."""
     Base.metadata.create_all(get_engine())
-    log.info("database ready: %s", settings.db_path)
+    log.info("database ready (%s)", get_engine().dialect.name)
 
 
 @contextmanager
@@ -93,6 +108,19 @@ def db_ok() -> bool:
 
 
 def db_size_mb() -> float:
+    """Return database size for either SQLite files or managed PostgreSQL."""
+    engine = get_engine()
+    if engine.dialect.name == "postgresql":
+        try:
+            with engine.connect() as conn:
+                size_bytes = conn.execute(
+                    text("SELECT pg_database_size(current_database())")
+                ).scalar_one()
+            return round(int(size_bytes) / (1024 * 1024), 2)
+        except Exception:  # noqa: BLE001
+            log.exception("could not read PostgreSQL database size")
+            return 0.0
+
     p: Path = settings.db_path
     if not p.exists():
         return 0.0
@@ -116,7 +144,6 @@ def purge_retention(now: datetime | None = None) -> dict[str, int]:
             tr_cut = now - timedelta(days=settings.events_retention_days)
             purged["tracks"] = s.query(TrackRecord).filter(
                 TrackRecord.created_at < tr_cut).delete()
-        # files
         for folder, days, key in (
             (settings.uploads_dir, settings.upload_retention_days, "uploads"),
             (settings.evidence_dir, settings.evidence_retention_days, "evidence"),
