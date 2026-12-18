@@ -1,4 +1,10 @@
-// RoadGuard AI — API client (relative URLs only; dev server proxies to backend)
+// RoadGuard AI — API client (same-origin in dev; configurable backend origin in production)
+
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\\/+$/, '');
+
+export function apiUrl(path: string): string {
+  return API_BASE_URL ? `${API_BASE_URL}${path}` : path;
+}
 
 import type {
   AnalysisJob, CalibPoint, Camera, CalibrationProfile, ConflictEvent,
@@ -16,7 +22,7 @@ export class ApiError extends Error {
 }
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, {
+  const res = await fetch(apiUrl(path), {
     headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) },
     ...init,
   });
@@ -68,7 +74,7 @@ export const api = {
     return new Promise<{ path: string; filename: string; frames?: number; fps?: number;
                          width?: number; height?: number; duration_s?: number }>((resolve, reject) => {
       const xhr = new XMLHttpRequest();
-      xhr.open('POST', '/api/videos/upload');
+      xhr.open('POST', apiUrl('/api/videos/upload'));
       xhr.upload.onprogress = (e) => { if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total); };
       xhr.onload = () => {
         if (xhr.status >= 200 && xhr.status < 300) resolve(JSON.parse(xhr.responseText));
@@ -106,10 +112,10 @@ export const api = {
   eventsCsvUrl: (params: Record<string, string | number | undefined> = {}) => {
     const q = new URLSearchParams();
     Object.entries(params).forEach(([k, v]) => { if (v !== undefined && v !== '') q.set(k, String(v)); });
-    return `/api/export/events.csv?${q.toString()}`;
+    return apiUrl(`/api/export/events.csv?${q.toString()}`);
   },
-  evidenceUrl: (id: string) => `/api/events/${id}/evidence`,
-  thumbUrl: (id: string) => `/api/events/${id}/thumb`,
+  evidenceUrl: (id: string) => apiUrl(`/api/events/${id}/evidence`),
+  thumbUrl: (id: string) => apiUrl(`/api/events/${id}/thumb`),
 
   // analytics
   summary: (days = 7, cameraId?: number) =>
@@ -130,7 +136,7 @@ export const api = {
     '/api/memory/agents'),
   memorySession: () => req<{ raw?: string; id?: string }>('/api/memory/session/latest'),
   memoryFile: async (name: string) => {
-    const res = await fetch(`/api/memory/files/${name}`);
+    const res = await fetch(apiUrl(`/api/memory/files/${name}`));
     if (!res.ok) throw new ApiError(res.status, 'file not found');
     return res.text();
   },
@@ -147,8 +153,9 @@ export function connectJobStream(
     onStatus?: (s: 'open' | 'closed' | 'error') => void;
   },
 ): () => void {
-  const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
-  const ws = new WebSocket(`${proto}://${window.location.host}/api/ws/jobs/${jobId}`);
+  const wsBase = API_BASE_URL ? new URL(API_BASE_URL) : new URL(window.location.origin);
+  wsBase.protocol = wsBase.protocol === 'https:' ? 'wss:' : 'ws:';
+  const ws = new WebSocket(`${wsBase.origin}/api/ws/jobs/${jobId}`);
   let ping: number | undefined;
   ws.onopen = () => {
     handlers.onStatus?.('open');
