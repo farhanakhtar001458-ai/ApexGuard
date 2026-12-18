@@ -76,6 +76,34 @@ def test_decode_yolov8_synthetic_output():
     assert cls == 2
 
 
+def test_decode_yolov8_supported_class_filter_preserves_model_argmax():
+    """Unsupported classes are removed before NMS without promoting lower scores."""
+    out = np.zeros((1, 84, 8400), dtype=np.float32)
+    out[0, 0:4, 0] = [100, 100, 40, 40]
+    out[0, 4 + 2, 0] = 0.80  # supported car class
+    out[0, 4 + 79, 0] = 0.90  # unsupported class wins model-wide argmax
+
+    unfiltered = decode_yolov8(out, conf_thr=0.25, iou_thr=0.45)
+    filtered = decode_yolov8(
+        out, conf_thr=0.25, iou_thr=0.45, supported_cls_ids={2, 5, 7}
+    )
+    assert unfiltered.shape == (1, 6)
+    assert unfiltered[0, 5] == 79
+    assert filtered.shape == (0, 6)
+
+
+def test_decode_yolov8_supported_class_filter_keeps_supported_detection():
+    out = np.zeros((1, 84, 8400), dtype=np.float32)
+    out[0, 0:4, 0] = [100, 100, 40, 40]
+    out[0, 4 + 2, 0] = 0.90
+
+    all_classes = decode_yolov8(out, conf_thr=0.25, iou_thr=0.45)
+    supported = decode_yolov8(
+        out, conf_thr=0.25, iou_thr=0.45, supported_cls_ids={2, 5, 7}
+    )
+    np.testing.assert_array_equal(supported, all_classes)
+
+
 def test_decode_yolov8_no_detections():
     out = np.zeros((1, 84, 8400), dtype=np.float32)
     dets = decode_yolov8(out, conf_thr=0.25, iou_thr=0.45)
