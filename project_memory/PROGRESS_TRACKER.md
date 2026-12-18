@@ -27,7 +27,7 @@ Rule: **VERIFIED only with implementation + passing tests** (artifacts enforced 
 | 19 | Documentation | Agent-9-Writer | VERIFIED | 100 | 2026-12-18 |
 | 20 | Integration testing | Agent-8-QA | VERIFIED | 100 | 2026-12-18 |
 | 21 | Memory system | Agent-4-Backend | VERIFIED | 100 | 2026-12-18 |
-| 22 | Deployment | Agent-10-DevOps | IMPLEMENTED | 80 | 2026-12-18 |
+| 22 | Deployment | Agent-10-DevOps | IN_PROGRESS | 80 | 2026-12-18 |
 | 23 | Fine-tuned detection (auto/e-rickshaw) | Agent-4-Backend | PLANNED | 0 | 2026-12-18 |
 | 24 | Browser E2E QA (Playwright) | Agent-8-QA | NOT_STARTED | 0 | 2026-12-18 |
 | 25 | Multi-camera live matrix | Agent-7-Frontend | PLANNED | 0 | 2026-12-18 |
@@ -57,5 +57,4 @@ Rule: **VERIFIED only with implementation + passing tests** (artifacts enforced 
   clean (strict TS + Vite) and every backing endpoint is API-tested, but no
   automated browser click-through exists yet (row 24). IMPLEMENTED is the honest
   status until then.
-* **Deployment** — Docker files written; image not built in this environment
-  (no Docker daemon), so not verified.
+* **Deployment** — Neon/Render/Vercel resources and PostgreSQL adapter are being configured on an isolated branch. Vercel staging reached READY; Render Docker deploy and Neon runtime connection remain unverified. Persistent video/evidence storage is unresolved.
