@@ -1,7 +1,7 @@
 // Camera management: add/edit/remove, RTSP/file/webcam config, status,
 // connection diagnostics (real test endpoint), calibration binding.
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CheckCircle2, Pencil, Plus, Trash2, Wifi, WifiOff } from 'lucide-react';
 import { api } from '../api/client';
 import { fmtTime, toast, usePoll } from '../api/hooks';
@@ -69,6 +69,7 @@ export default function Cameras() {
 
   return (
     <div className="col" style={{ gap: 16 }}>
+      <MobileCameraPanel />
       <div className="row">
         <h2>Cameras</h2>
         <span className="pill">{cams.data?.length ?? 0} configured</span>
@@ -233,5 +234,74 @@ export default function Cameras() {
         </div>
       )}
     </div>
+  );
+}
+
+function MobileCameraPanel() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const busyRef = useRef(false);
+  const timerRef = useRef<number | null>(null);
+  const [active, setActive] = useState(false);
+  const [message, setMessage] = useState('Camera is stopped');
+  const [fps, setFps] = useState(0);
+  const [inferMs, setInferMs] = useState(0);
+  const [detections, setDetections] = useState<Array<{cls:string;conf:number;x1:number;y1:number;x2:number;y2:number}>>([]);
+  const stop = () => {
+    if (timerRef.current !== null) window.clearInterval(timerRef.current);
+    timerRef.current = null;
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+    if (videoRef.current) videoRef.current.srcObject = null;
+    setActive(false); setMessage('Camera is stopped');
+  };
+  const start = async () => {
+    if (!navigator.mediaDevices?.getUserMedia) { setMessage('Camera API unavailable. Open this HTTPS site in Chrome and allow camera permission.'); return; }
+    try {
+      setMessage('Requesting camera permission…');
+      let stream: MediaStream;
+      try { stream = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}}); }
+      catch { stream = await navigator.mediaDevices.getUserMedia({audio:false,video:true}); }
+      streamRef.current = stream;
+      if (videoRef.current) { videoRef.current.srcObject = stream; await videoRef.current.play(); }
+      setActive(true); setMessage('Camera connected. Sending frames for YOLO detection…');
+      let sent = 0; const startedAt = Date.now();
+      timerRef.current = window.setInterval(async () => {
+        const video=videoRef.current, canvas=canvasRef.current;
+        if (!video || !canvas || video.readyState < 2 || busyRef.current) return;
+        busyRef.current = true;
+        try {
+          const scale=Math.min(1,960/video.videoWidth);
+          canvas.width=Math.max(1,Math.round(video.videoWidth*scale)); canvas.height=Math.max(1,Math.round(video.videoHeight*scale));
+          const ctx=canvas.getContext('2d'); if (!ctx) return;
+          ctx.drawImage(video,0,0,canvas.width,canvas.height);
+          const blob=await new Promise<Blob|null>((resolve)=>canvas.toBlob(resolve,'image/jpeg',0.72)); if (!blob) return;
+          const result=await api.detectBrowserFrame(blob);
+          setDetections(result.detections); setInferMs(result.infer_ms); sent += 1;
+          setFps(sent/Math.max(1,(Date.now()-startedAt)/1000)); setMessage('Live detection active');
+        } catch (error) { setMessage(error instanceof Error ? error.message : 'Frame processing failed'); }
+        finally { busyRef.current=false; }
+      },1000);
+    } catch (error) { setMessage(error instanceof Error ? error.message : 'Unable to open camera. Check browser permission.'); stop(); }
+  };
+  return (
+    <Panel title='Mobile browser camera' right={<span className={'pill ' + (active ? 'ok' : '')}>{active ? 'LIVE' : 'STOPPED'}</span>}>
+      <div className='col' style={{gap:10}}>
+        <div style={{background:'#05080b',borderRadius:10,overflow:'hidden',maxWidth:720}}>
+          <video ref={videoRef} autoPlay muted playsInline style={{display:'block',width:'100%',maxHeight:420,objectFit:'contain'}} />
+        </div>
+        <canvas ref={canvasRef} style={{display:'none'}} />
+        <div className='row' style={{gap:8,flexWrap:'wrap'}}>
+          {!active ? <button className='btn primary' onClick={start}>Open mobile camera</button> : <button className='btn danger' onClick={stop}>Stop camera</button>}
+          <span className='tiny muted'>{message}</span>
+        </div>
+        <div className='row small muted' style={{gap:16,flexWrap:'wrap'}}>
+          <span>Upload-to-detection rate: {fps.toFixed(1)} FPS</span><span>YOLO inference: {inferMs.toFixed(0)} ms</span><span>Road users detected: {detections.length}</span>
+        </div>
+        {detections.length>0 && <div className='row small' style={{gap:6,flexWrap:'wrap'}}>{detections.map((d,i)=><span key={i} className='pill'>{d.cls} · {(d.conf*100).toFixed(0)}%</span>)}</div>}
+        <p className='tiny muted'>The phone browser owns the camera. Frames are sent to Render for YOLO detection; no server webcam index is used. Keep this page open while detection is running.</p>
+      </div>
+    </Panel>
   );
 }
