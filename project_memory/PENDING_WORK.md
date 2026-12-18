@@ -20,11 +20,13 @@ Priority order also mirrored in `NEXT_ACTIONS.md`.
 7. Retention purge has no automated test (runs at startup, logged).
 
 ## Operational
-8. RTSP production hardening (reconnect budgets, credential store).
-9. Structured logging audit (`log_json` exists; verify fields).
-10. Performance pass: measure end-to-end FPS on target hardware and document
+8. **Neon connection:** set the Neon `roadguard` database connection string as Render secret `ROADGUARD_DATABASE_URL`; verify backend startup creates all ORM tables and `/api/health` reports database OK.
+9. **Persistent footage storage:** Render free filesystem is ephemeral. Choose and configure a persistent disk or approved object-storage provider before relying on uploaded videos/evidence across restarts.
+10. RTSP production hardening (reconnect budgets, credential store).
+11. Structured logging audit (`log_json` exists; verify fields).
+12. Performance pass: measure end-to-end FPS on target hardware and document
     (do NOT invent numbers — measure or don't claim).
 
 ## Process
-11. Keep `CHANGELOG.md` and `FEATURES.md` status column in sync on every change.
-12. Every session must end with memory updates (protocol in `AGENTS.md` §5).
+13. Keep `CHANGELOG.md` and `FEATURES.md` status column in sync on every change.
+14. Every session must end with memory updates (protocol in `AGENTS.md` §5).
