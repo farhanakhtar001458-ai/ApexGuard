@@ -1,0 +1,82 @@
+/* RoadGuard AI — design tokens (design/tokens.css mirror)
+   Professional Traffic Intelligence Command Center identity.
+   Risk colors are reserved for actual risk states — never decorative. */
+
+:root {
+  /* surfaces */
+  --bg-1: #101820;
+  --bg-2: #141f28;
+  --panel: #182630;
+  --elevated: #1d2c37;
+  --hover: #223340;
+
+  /* text */
+  --text-1: #edf3f5;
+  --text-2: #91a3ae;
+  --text-3: #647683;
+
+  /* lines */
+  --border: #2a3a44;
+  --border-strong: #3a4c58;
+
+  /* accent */
+  --accent: #27b6a3;
+  --accent-dim: #1d8b7d;
+  --accent-soft: rgba(39, 182, 163, 0.12);
+
+  /* risk (semantic only) */
+  --risk-low: #27b77a;
+  --risk-med: #e5a83b;
+  --risk-high: #e45c61;
+  --risk-low-soft: rgba(39, 183, 122, 0.14);
+  --risk-med-soft: rgba(229, 168, 59, 0.14);
+  --risk-high-soft: rgba(228, 92, 97, 0.14);
+
+  /* info */
+  --info: #5694ff;
+  --danger: #e45c61;
+
+  /* spacing */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+
+  /* radius */
+  --r-sm: 4px; --r-md: 6px; --r-lg: 10px;
+
+  /* shadows */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-3: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+  /* typography */
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  /* layout */
+  --sidebar-w: 232px;
+  --sidebar-w-collapsed: 56px;
+  --topbar-h: 52px;
+
+  /* motion */
+  --t-fast: 120ms ease;
+  --t-med: 200ms ease;
+}
+
+[data-theme='light'] {
+  --bg-1: #f4f6f8;
+  --bg-2: #eceff2;
+  --panel: #ffffff;
+  --elevated: #ffffff;
+  --hover: #eef2f5;
+  --text-1: #16222c;
+  --text-2: #566773;
+  --text-3: #7d8d99;
+  --border: #d8e0e6;
+  --border-strong: #c2ced7;
+  --accent: #10938a;
+  --accent-dim: #0d7a72;
+  --accent-soft: rgba(16, 147, 138, 0.1);
+  --shadow-1: 0 1px 2px rgba(20, 40, 60, 0.08);
+  --shadow-2: 0 4px 16px rgba(20, 40, 60, 0.1);
+  --shadow-3: 0 12px 40px rgba(20, 40, 60, 0.14);
+}
