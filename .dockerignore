@@ -1,0 +1,31 @@
+# VCS / dev
+.git
+.github
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# runtime data (mounted as volumes instead)
+data
+uploads
+models/*.onnx
+models/*.pt
+image-search
+
+# frontend sources not needed in image (only the build stage copies them,
+# but keep the context small)
+frontend/node_modules
+frontend/dist
+frontend/.vite
+
+# docs not required inside the runtime image are still small — keep them
+# (README etc. are copied explicitly in the Dockerfile)
+.env
+.env.local
+*.log
+logs
+evaluation/results
+.DS_Store

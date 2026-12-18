@@ -1,0 +1,26 @@
+services:
+  roadguard:
+    build: .
+    image: roadguard-ai:latest
+    container_name: roadguard
+    ports:
+      - "8000:8000"
+    environment:
+      ROADGUARD_HOST: 0.0.0.0
+      ROADGUARD_PORT: 8000
+      ROADGUARD_DATA_DIR: /app/data
+      ROADGUARD_MODELS_DIR: /app/models
+      ROADGUARD_DB_PATH: /app/data/roadguard.db
+      ROADGUARD_PROJECT_MEMORY_DIR: /app/project_memory
+      ROADGUARD_LOG_LEVEL: INFO
+    volumes:
+      # persistent runtime state: database, uploads, evidence, fetched weights
+      - ./data:/app/data
+      - ./models:/app/models
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped

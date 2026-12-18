@@ -115,7 +115,7 @@ export default function SystemHealth() {
                 <KV k="Classes available now"
                     v={(model.data.classes_available_now as string[] | undefined)?.join(', ') ?? '—'} />
                 <KV k="Supported (platform)"
-                    v={(model.data.supported_classes as string[]).join(', ')} />
+                    v={(model.data.classes_supported as string[] | undefined)?.join(', ') ?? '—'} />
                 <div style={{ gridColumn: '1 / -1' }}>
                   <span className="tiny dim">{String(model.data.note)}</span>
                 </div>
