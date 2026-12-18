@@ -1,0 +1,433 @@
+ROADGUARD AI — PERMANENT PROJECT MEMORY SYSTEM
+
+Master Memory Management Instructions for Root Agent and All 10 Sub-Agents
+
+You must create and maintain a permanent project memory system inside the RoadGuard AI repository.
+
+This memory system is essential.
+
+Its purpose is to preserve the complete development history, current implementation status, technical decisions, agent activities, completed work, pending work, bugs, fixes and next development steps.
+
+The project must never lose development context between AI sessions.
+
+1. CREATE THE MEMORY DIRECTORY
+
+Create the following structure:
+
+project_memory/
+│
+├── PROJECT_MEMORY.md
+├── CURRENT_STATE.md
+├── PROGRESS_TRACKER.md
+├── COMPLETED_WORK.md
+├── PENDING_WORK.md
+├── BUG_TRACKER.md
+├── TECHNICAL_DECISIONS.md
+├── AGENT_ACTIVITY.md
+├── SESSION_LOG.md
+├── NEXT_ACTIONS.md
+├── API_CHANGELOG.md
+├── FILE_CHANGELOG.md
+└── memory_archive/
+
+2. PROJECT_MEMORY.md — MASTER MEMORY
+
+This is the main project memory file.
+
+It must contain:
+
+- Project name and objective.
+- Complete project architecture.
+- Current development phase.
+- Overall completion percentage.
+- All 10 agent responsibilities.
+- Completed features.
+- Partially completed features.
+- Pending features.
+- Known bugs.
+- Technical decisions.
+- Current frontend status.
+- Current backend status.
+- Current database status.
+- Current AI model status.
+- API integration status.
+- Testing status.
+- Deployment status.
+- Last verified checkpoint.
+- Immediate next actions.
+
+Keep this file concise but sufficiently detailed.
+
+Link to supporting memory files for full information.
+
+3. CURRENT_STATE.md
+
+Maintain the actual current state of the repository.
+
+Record:
+
+- Current branch.
+- Latest commit hash, when available.
+- Latest successful build.
+- Current application version.
+- Working modules.
+- Broken modules.
+- In-progress changes.
+- Uncommitted changes.
+- Environment configuration status without exposing secret values.
+- Current blockers.
+- Last successful end-to-end test.
+
+Never assume a feature works just because its code exists.
+
+4. PROGRESS_TRACKER.md
+
+Maintain a detailed feature-by-feature progress tracker.
+
+Use these statuses:
+
+- NOT_STARTED
+- RESEARCHING
+- PLANNED
+- IN_PROGRESS
+- IMPLEMENTED
+- TESTING
+- VERIFIED
+- BLOCKED
+
+Track these modules:
+
+1. Research.
+2. Object detection.
+3. Object tracking.
+4. Camera calibration.
+5. TTC prediction.
+6. PET prediction.
+7. Risk scoring.
+8. Backend APIs.
+9. Database.
+10. Frontend dashboard.
+11. Live monitoring.
+12. Camera management.
+13. Conflict intelligence.
+14. Analytics.
+15. Event history.
+16. Calibration Studio.
+17. Video analysis.
+18. System health.
+19. Authentication, if required.
+20. Deployment.
+21. Documentation.
+22. Integration testing.
+
+For every feature record:
+
+- Feature name.
+- Assigned agent.
+- Current status.
+- Implementation percentage.
+- Files created.
+- Files modified.
+- Dependencies.
+- Tests executed.
+- Test results.
+- Remaining tasks.
+- Last updated timestamp.
+
+IMPORTANT:
+A feature must not become VERIFIED until its actual functionality has been tested.
+
+5. COMPLETED_WORK.md
+
+Maintain a permanent history of completed work.
+
+For each completed task record:
+
+- Task name.
+- Completion date.
+- Responsible agent.
+- Implementation summary.
+- Files created or modified.
+- Dependencies.
+- Tests performed.
+- Verification evidence.
+- Relevant commit hash, if available.
+
+Never remove previous completed work.
+
+6. PENDING_WORK.md
+
+Record every unfinished task.
+
+For each task include:
+
+- Task description.
+- Priority: CRITICAL / HIGH / MEDIUM / LOW.
+- Responsible agent.
+- Reason it is pending.
+- Dependencies.
+- Required implementation.
+- Acceptance criteria.
+
+Do not silently drop unfinished tasks.
+
+7. BUG_TRACKER.md
+
+Maintain all discovered bugs.
+
+Record:
+
+- Bug ID.
+- Description.
+- Affected module.
+- Severity.
+- Reproduction steps.
+- Root cause.
+- Fix applied.
+- Verification result.
+- Current status.
+
+Never mark a bug fixed without retesting it.
+
+8. TECHNICAL_DECISIONS.md
+
+Record every important architectural and technical decision.
+
+For each decision include:
+
+- Decision ID.
+- Date.
+- Problem.
+- Alternatives considered.
+- Selected solution.
+- Reason.
+- Trade-offs.
+- Affected modules.
+- Relevant research references.
+
+Do not repeatedly reconsider previously approved decisions without new evidence.
+
+9. AGENT_ACTIVITY.md
+
+Maintain a separate activity history for all 10 specialized agents.
+
+For every agent record:
+
+- Agent name.
+- Assigned task.
+- Start date.
+- Last activity.
+- Completed deliverables.
+- Files changed.
+- Tests performed.
+- Current status.
+- Blockers.
+- Next assignment.
+
+The root orchestrator must verify agent reports against actual repository changes.
+
+10. SESSION_LOG.md
+
+At the end of every development session, record:
+
+SESSION ID:
+DATE:
+ROOT AGENT:
+ACTIVE AGENTS:
+
+WORK COMPLETED:
+
+- Detailed list.
+
+FILES CREATED:
+
+- File paths.
+
+FILES MODIFIED:
+
+- File paths.
+
+TESTS EXECUTED:
+
+- Test commands and results.
+
+BUGS DISCOVERED:
+
+- Details.
+
+BUGS FIXED:
+
+- Details.
+
+INCOMPLETE TASKS:
+
+- Details.
+
+CURRENT BLOCKERS:
+
+- Details.
+
+NEXT SESSION STARTING POINT:
+
+- Exact next steps.
+
+LAST VERIFIED CHECKPOINT:
+
+- What was actually working.
+
+11. FILE_CHANGELOG.md
+
+Track important repository changes.
+
+Record:
+
+- Date.
+- File path.
+- Change type.
+- Agent responsible.
+- Reason for change.
+- Related feature.
+- Verification status.
+
+12. API_CHANGELOG.md
+
+Record all API changes.
+
+Include:
+
+- Endpoint.
+- HTTP method.
+- Request schema.
+- Response schema.
+- Authentication requirements.
+- Breaking changes.
+- Frontend dependencies.
+- Test status.
+
+Never store API keys, passwords, access tokens or private credentials in memory files.
+
+13. AUTOMATIC MEMORY UPDATE RULES
+
+The Root Agent must update the memory system:
+
+1. After completing a meaningful task.
+2. After modifying an existing feature.
+3. After fixing a bug.
+4. After changing architecture.
+5. After adding an API.
+6. After changing database schema.
+7. After integrating an agent's work.
+8. After running important tests.
+9. Before ending a development session.
+10. Before handing work to another agent.
+
+Do not wait until the end of the entire project.
+
+Update memory incrementally.
+
+14. NEW SESSION RECOVERY PROTOCOL
+
+This is mandatory.
+
+Whenever a new AI coding session starts:
+
+STEP 1:
+Read PROJECT_MEMORY.md.
+
+STEP 2:
+Read CURRENT_STATE.md.
+
+STEP 3:
+Read PROGRESS_TRACKER.md.
+
+STEP 4:
+Read PENDING_WORK.md.
+
+STEP 5:
+Read NEXT_ACTIONS.md.
+
+STEP 6:
+Read the latest SESSION_LOG.md entries.
+
+STEP 7:
+Read AGENT_ACTIVITY.md.
+
+STEP 8:
+Inspect the actual repository and Git status.
+
+STEP 9:
+Compare documented status with actual code.
+
+STEP 10:
+Identify the last verified checkpoint.
+
+STEP 11:
+Resume from the highest-priority unfinished task.
+
+Do not start from scratch.
+
+Do not recreate already completed functionality.
+
+Do not assume that previously reported work is still working.
+
+15. MEMORY ACCURACY RULES
+
+Never fabricate:
+
+- Completion percentages.
+- Implemented features.
+- Test results.
+- Agent activity.
+- Build status.
+- API status.
+- Deployment status.
+
+Separate these concepts:
+
+IMPLEMENTED = Code exists.
+
+TESTED = Relevant tests were executed.
+
+VERIFIED = Expected functionality was confirmed.
+
+BLOCKED = Progress requires an unresolved dependency.
+
+PARTIAL = Some functionality exists but acceptance criteria are incomplete.
+
+Use evidence-based reporting.
+
+Calculate project completion using weighted feature milestones rather than arbitrary estimates.
+
+16. MEMORY ARCHIVING
+
+Do not allow memory files to become unnecessarily large.
+
+Archive older session logs into:
+
+project_memory/memory_archive/
+
+Keep the latest project state in the main files.
+
+Never delete important architectural decisions, unresolved bugs or pending work.
+
+17. FINAL ROOT AGENT RESPONSIBILITY
+
+The Root Agent is the owner of project memory.
+
+All 10 agents must report their changes to the Root Agent.
+
+The Root Agent must validate and consolidate those reports.
+
+Every session must end with an updated project memory.
+
+Every new session must begin by recovering the project state.
+
+FINAL RULE:
+
+NO DEVELOPMENT SESSION WITHOUT MEMORY RECOVERY.
+
+NO IMPORTANT IMPLEMENTATION WITHOUT MEMORY UPDATE.
+
+NO SESSION COMPLETION WITHOUT A SESSION LOG.
+
+The project must remain understandable and resumable even after hundreds of development sessions and multiple AI agent handoffs.
