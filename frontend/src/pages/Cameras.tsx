@@ -276,11 +276,20 @@ function MobileCameraPanel() {
         if (!video || !canvas || video.readyState < 2 || busyRef.current) return;
         busyRef.current = true;
         try {
-          const scale=Math.min(1,960/video.videoWidth);
+          // Keep mobile uploads comfortably below the backend's 8 MB limit.
+          // High-resolution phone cameras can produce unexpectedly large JPEGs.
+          const scale=Math.min(1,640/video.videoWidth,640/video.videoHeight);
           canvas.width=Math.max(1,Math.round(video.videoWidth*scale)); canvas.height=Math.max(1,Math.round(video.videoHeight*scale));
           const ctx=canvas.getContext('2d'); if (!ctx) return;
           ctx.drawImage(video,0,0,canvas.width,canvas.height);
-          const blob=await new Promise<Blob|null>((resolve)=>canvas.toBlob(resolve,'image/jpeg',0.72)); if (!blob) return;
+          let blob=await new Promise<Blob|null>((resolve)=>canvas.toBlob(resolve,'image/jpeg',0.45));
+          if (!blob) throw new Error('Could not encode camera frame');
+          // Adaptive fallback: reduce quality/resolution if a frame is still oversized.
+          if (blob.size > 2 * 1024 * 1024) {
+            blob=await new Promise<Blob|null>((resolve)=>canvas.toBlob(resolve,'image/jpeg',0.30));
+            if (!blob) throw new Error('Could not compress camera frame');
+          }
+          if (blob.size > 8 * 1024 * 1024) throw new Error('Camera frame is too large; reduce camera resolution and retry');
           const result=await api.detectBrowserFrame(blob);
           setDetections(result.detections); setInferMs(result.infer_ms); sent += 1;
           setFps(sent/Math.max(1,(Date.now()-startedAt)/1000)); setMessage('Live detection active');
