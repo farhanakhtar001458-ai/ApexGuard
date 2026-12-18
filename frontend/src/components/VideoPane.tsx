@@ -4,7 +4,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Maximize2, Radio, Wifi, WifiOff } from 'lucide-react';
-import { connectJobStream } from '../api/client';
+import { apiUrl, connectJobStream } from '../api/client';
 import type { WsEventMsg, WsFrameMsg, WsProgressMsg } from '../api/types';
 import { RiskBadge } from './ui';
 
@@ -27,7 +27,7 @@ export default function VideoPane({ jobId, label, onEvent, onProgress, showOverl
   useEffect(() => {
     // fallback: pull the latest frame once before WS starts
     let dead = false;
-    fetch(`/api/analysis/jobs/${jobId}/frame`)
+    fetch(apiUrl(`/api/analysis/jobs/${jobId}/frame`))
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!dead && d && imgRef.current) imgRef.current.src = `data:image/jpeg;base64,${d.jpeg_b64}`;
