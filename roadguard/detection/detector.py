@@ -117,8 +117,14 @@ class YoloV8Detector:
             )
         coco_path = settings.models_dir / settings.class_map_file
         self.class_map = build_class_map(load_coco_names(coco_path))
+        # Render Free has a tight shared-CPU quota. A small, explicit thread pool
+        # avoids oversubscription; both values remain environment-configurable.
+        cv2.setNumThreads(max(1, settings.opencv_threads))
         so = ort.SessionOptions()
-        so.intra_op_num_threads = max(1, min(4, (os_cpu_count() or 2)))
+        so.intra_op_num_threads = max(1, settings.det_intra_op_threads)
+        so.inter_op_num_threads = max(1, settings.det_inter_op_threads)
+        so.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+        so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         self._session = ort.InferenceSession(
             str(self.weights), sess_options=so, providers=["CPUExecutionProvider"]
         )
@@ -129,8 +135,10 @@ class YoloV8Detector:
             self.input_size = shape[2]
         out = self._session.get_outputs()[0]
         log.info(
-            "detector loaded: %s in=%s out=%s classes=%d",
+            "detector loaded: %s in=%s out=%s classes=%d provider=%s intra_threads=%d inter_threads=%d opencv_threads=%d",
             self.weights.name, inp.shape, out.shape, len(self.class_map),
+            self._session.get_providers()[0], so.intra_op_num_threads,
+            so.inter_op_num_threads, settings.opencv_threads,
         )
 
     @property
