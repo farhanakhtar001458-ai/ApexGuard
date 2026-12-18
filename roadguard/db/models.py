@@ -1,7 +1,7 @@
 """SQLAlchemy ORM models — the persistent schema (see DATABASE_SCHEMA.md).
 
 Persistence guarantees: cameras, calibration profiles, jobs, events, track records
-and settings all survive process restarts (SQLite + WAL).
+and settings survive process restarts.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ from sqlalchemy import (
     String,
     Text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -36,7 +37,7 @@ class Camera(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String(120), nullable=False)
-    source_type: Mapped[str] = mapped_column(String(16), nullable=False)  # file|rtsp|webcam
+    source_type: Mapped[str] = mapped_column(String(16), nullable=False)
     source_uri: Mapped[str] = mapped_column(Text, default="")
     location: Mapped[str] = mapped_column(String(255), default="")
     description: Mapped[str] = mapped_column(Text, default="")
@@ -65,7 +66,7 @@ class CalibrationProfile(Base):
     camera_id: Mapped[Optional[int]] = mapped_column(
         ForeignKey("cameras.id", ondelete="CASCADE"), nullable=True
     )
-    status: Mapped[str] = mapped_column(String(16), default="draft")  # draft|valid|invalid
+    status: Mapped[str] = mapped_column(String(16), default="draft")
     points_json: Mapped[list] = mapped_column(JSON, default=list)
     homography_json: Mapped[Optional[list]] = mapped_column(JSON, nullable=True)
     validation_json: Mapped[dict] = mapped_column(JSON, default=dict)
@@ -119,22 +120,21 @@ class ConflictEvent(Base):
     frame_end: Mapped[int] = mapped_column(Integer, default=0)
     tracks_json: Mapped[list] = mapped_column(JSON, default=list)
     metrics_json: Mapped[dict] = mapped_column(JSON, default=dict)
-    risk_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    risk_json: Mapped[dict] = mapped_column(JSON().with_variant(JSONB, "postgresql"), default=dict)
     trajectory_json: Mapped[list] = mapped_column(JSON, default=list)
     explanation_json: Mapped[list] = mapped_column(JSON, default=list)
-    status: Mapped[str] = mapped_column(String(16), default="open")  # open|reviewed|dismissed
+    status: Mapped[str] = mapped_column(String(16), default="open")
     evidence_path: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     evidence_thumb: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     __table_args__ = (
-        Index("ix_events_risk", "risk_json"),  # JSON column index support varies; query filters in SQL by created_at
+        Index("ix_events_risk", "risk_json", postgresql_using="gin"),
     )
 
 
 class TrackRecord(Base):
     """Completed track summaries — basis for classification & speed analytics."""
-
     __tablename__ = "track_records"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
