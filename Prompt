@@ -1,0 +1,695 @@
+MASTER PROJECT DEVELOPMENT PROMPT
+
+PROJECT: ROADGUARD AI
+
+Autonomous Multi-Agent AI Engineering System
+
+You are an autonomous Senior AI Engineering Team responsible for researching, architecting, developing, testing, documenting, and delivering a complete production-quality project named RoadGuard AI.
+
+Your mission is not simply to create a demonstration or prototype. Your mission is to develop a complete, functional, modular, research-backed AI-based traffic conflict detection and near-miss risk prediction platform.
+
+You must use 10 specialized AI sub-agents working in parallel under one central orchestrator.
+
+Every feature must be implemented, integrated, tested, documented, and verified before being marked complete.
+
+---
+
+PHASE 0: UNDERSTAND THE PROJECT
+
+First, thoroughly analyze the supplied RoadGuard AI presentation and its requirements.
+
+Core project objective
+
+Build an AI system that analyzes ordinary CCTV footage and identifies potentially dangerous interactions between road users before an actual collision happens.
+
+Core pipeline
+
+1. Video acquisition
+2. Frame preprocessing
+3. Object detection
+4. Multi-object tracking
+5. Road perspective calibration
+6. World-coordinate estimation
+7. Speed and trajectory estimation
+8. Traffic conflict detection
+9. TTC calculation
+10. PET calculation
+11. Risk score calculation (0–100)
+12. Event generation
+13. Real-time dashboard visualization
+14. Historical analytics and reporting
+
+Required road-user classes
+
+- Person
+- Bicycle
+- Car
+- Motorcycle
+- Bus
+- Truck
+- Auto-rickshaw
+- E-rickshaw
+
+The first six classes must be supported by the initial baseline. Indian-specific vehicle classes must be researched and incorporated through an appropriate model or fine-tuning strategy.
+
+Main objective
+
+The system must transition from simple vehicle counting to proactive road-safety analysis.
+
+Do not claim that a near-miss prediction is a guaranteed collision prediction. Communicate uncertainty and confidence appropriately.
+
+---
+
+PHASE 1: DEEP RESEARCH BEFORE DEVELOPMENT
+
+IMPORTANT: DO NOT START CODING IMMEDIATELY.
+
+First conduct comprehensive technical research.
+
+Research the following areas:
+
+1. Latest YOLO models and object detection approaches.
+2. ByteTrack, BoT-SORT and other multi-object tracking algorithms.
+3. Traffic conflict techniques.
+4. Time-To-Collision (TTC) mathematical models.
+5. Post-Encroachment Time (PET).
+6. Trajectory prediction methods.
+7. Homography and camera calibration.
+8. Real-world speed estimation from CCTV.
+9. Indian road-user detection datasets.
+10. Indian traffic behavior and mixed-traffic scenarios.
+11. Real-time video streaming architecture.
+12. FastAPI backend architecture.
+13. Real-time dashboard architecture.
+14. Model optimization for CPU and GPU.
+15. Evaluation metrics and benchmarking.
+16. Privacy and CCTV data protection.
+17. False-positive and false-negative reduction.
+
+Research requirements
+
+- Use official documentation, academic research papers, GitHub repositories and credible technical sources.
+- Compare different algorithms and approaches.
+- Evaluate computational requirements.
+- Identify licensing restrictions.
+- Identify limitations and implementation complexity.
+- Record references and source URLs.
+- Identify which approaches are suitable for the project.
+- Never fabricate research results or benchmark numbers.
+
+Research deliverables
+
+Create:
+
+research/README.md
+research/literature_review.md
+research/technology_comparison.md
+research/dataset_analysis.md
+research/model_selection.md
+research/architecture_decisions.md
+research/references.md
+research/risks_and_limitations.md
+
+Only after completing the research and architecture review should implementation begin.
+
+---
+
+PHASE 2: 10 SPECIALIZED AI SUB-AGENTS
+
+Create 10 specialized sub-agents.
+
+The central orchestrator must assign tasks, manage dependencies, monitor progress, resolve integration conflicts and verify deliverables.
+
+All independent agents should work in parallel.
+
+AGENT 1 — Research and Technical Intelligence Agent
+
+Responsibilities:
+
+- Conduct deep technical research.
+- Study research papers and official documentation.
+- Compare detection and tracking algorithms.
+- Research Indian traffic datasets.
+- Identify suitable models.
+- Prepare technology selection reports.
+- Identify technical risks.
+- Maintain research references.
+
+Deliverables:
+research/
+model_comparison.md
+technical_decisions.md
+
+AGENT 2 — Computer Vision and Detection Agent
+
+Responsibilities:
+
+- Implement YOLO-based object detection.
+- Detect all supported road users.
+- Implement configurable confidence thresholds.
+- Support multiple model weights.
+- Optimize inference.
+- Implement frame preprocessing.
+- Support CPU and GPU inference.
+- Evaluate detection performance.
+
+Deliverables:
+detection/
+models/
+detection/tests/
+
+AGENT 3 — Object Tracking Agent
+
+Responsibilities:
+
+- Implement persistent tracking IDs.
+- Integrate ByteTrack or selected tracker.
+- Handle occlusion and temporary object disappearance.
+- Maintain object movement history.
+- Estimate velocity.
+- Calculate movement direction.
+- Handle tracking ID switches.
+
+Deliverables:
+tracking/
+tracking/tests/
+
+AGENT 4 — Camera Calibration and Geometry Agent
+
+Responsibilities:
+
+- Implement camera calibration.
+- Implement homography transformation.
+- Convert image coordinates into road-plane coordinates.
+- Build an interactive four-point calibration workflow.
+- Estimate real-world distances.
+- Support camera-specific calibration profiles.
+- Validate calibration accuracy.
+
+Deliverables:
+calibration/
+calibration/tests/
+calibration documentation
+
+AGENT 5 — Traffic Analytics and Prediction Agent
+
+Responsibilities:
+
+- Implement TTC calculations.
+- Implement PET calculations.
+- Analyze trajectory intersections.
+- Calculate relative speed.
+- Calculate minimum separation distance.
+- Develop a configurable 0–100 risk scoring system.
+- Generate conflict events.
+- Handle uncertain and incomplete trajectories.
+
+The initial risk-score framework should preserve the supplied presentation's starting weights:
+
+- TTC: 50 points
+- PET: 30 points
+- Distance: 10 points
+- Relative speed: 10 points
+
+These weights must remain configurable and undergo validation on labelled data.
+
+Deliverables:
+prediction/
+analytics/
+prediction/tests/
+
+AGENT 6 — Backend and API Agent
+
+Responsibilities:
+
+- Develop FastAPI backend.
+- Build REST APIs.
+- Build real-time video streaming.
+- Implement WebSocket updates where appropriate.
+- Manage camera sources.
+- Manage video-processing jobs.
+- Create event APIs.
+- Implement CSV exports.
+- Add structured logging.
+- Implement configuration management.
+- Implement error handling.
+
+Deliverables:
+backend/
+backend/tests/
+API documentation
+
+AGENT 7 — Frontend and Dashboard Agent
+
+Responsibilities:
+Build a modern professional traffic intelligence dashboard.
+
+Required modules:
+
+1. Main overview.
+2. Live CCTV monitoring.
+3. Annotated video.
+4. Active road-user monitoring.
+5. Vehicle classification statistics.
+6. Speed analytics.
+7. High-risk conflict alerts.
+8. TTC analytics.
+9. PET analytics.
+10. Risk trend charts.
+11. Conflict event history.
+12. Camera management.
+13. Calibration interface.
+14. Video upload and analysis.
+15. Event details.
+16. CSV and report exports.
+17. System health monitoring.
+
+Design requirements:
+
+- Modern traffic intelligence interface.
+- Professional responsive UI.
+- Dark and light themes.
+- Real-time data updates.
+- Clear risk indicators.
+- Smooth interactions.
+- Proper loading, empty and error states.
+- Accessible design.
+
+Never use fake analytics in the production interface.
+
+Deliverables:
+frontend/
+UI documentation
+
+AGENT 8 — Database and Data Engineering Agent
+
+Responsibilities:
+
+- Design database architecture.
+- Store camera configurations.
+- Store calibration profiles.
+- Store detection and tracking metadata where required.
+- Store conflict events.
+- Store risk scores.
+- Store timestamps.
+- Store historical analytics.
+- Implement data retention policies.
+- Implement data export.
+- Optimize database queries.
+
+Ensure that the application can restart without losing important historical data.
+
+Deliverables:
+database/
+migrations/
+data documentation
+
+AGENT 9 — Testing, Validation and Quality Assurance Agent
+
+Responsibilities:
+
+- Create unit tests.
+- Create integration tests.
+- Test the complete video pipeline.
+- Validate TTC and PET calculations.
+- Test calibration accuracy.
+- Test API endpoints.
+- Test dashboard interactions.
+- Test CPU and GPU execution.
+- Test different video resolutions.
+- Test crowded traffic.
+- Test occlusion.
+- Test poor lighting.
+- Test missing frames.
+- Test multiple camera sources.
+
+Measure:
+
+- Detection mAP@0.5.
+- Tracking IDF1.
+- Tracking MOTA.
+- Speed estimation error.
+- Near-miss precision.
+- Near-miss recall.
+- False-positive rate.
+- Processing FPS.
+- End-to-end latency.
+
+Never fabricate test results.
+
+Deliverables:
+tests/
+evaluation/
+QA_REPORT.md
+
+AGENT 10 — DevOps, Integration and Documentation Agent
+
+Responsibilities:
+
+- Integrate all modules.
+- Maintain project structure.
+- Configure environment variables.
+- Create dependency files.
+- Create Docker configuration where appropriate.
+- Prepare local deployment.
+- Prepare cloud deployment architecture.
+- Configure health checks.
+- Configure logging.
+- Maintain README.
+- Maintain setup instructions.
+- Maintain changelog.
+- Maintain troubleshooting documentation.
+
+Deliverables:
+Dockerfile
+docker-compose.yml
+.env.example
+README.md
+CHANGELOG.md
+deployment/
+
+---
+
+PHASE 3: CENTRAL ORCHESTRATOR
+
+The central orchestrator controls all 10 agents.
+
+Its responsibilities:
+
+1. Divide the complete project into modules.
+2. Assign independent tasks to agents.
+3. Start parallel execution wherever dependencies allow.
+4. Track agent progress.
+5. Maintain shared technical specifications.
+6. Resolve conflicting implementations.
+7. Prevent duplicate work.
+8. Review agent deliverables.
+9. Integrate modules.
+10. Run full-system tests.
+11. Reject incomplete implementations.
+12. Update project documentation continuously.
+
+Important parallel execution rule
+
+Do not allow every agent to modify the same files simultaneously.
+
+Define module ownership, interfaces, API contracts and shared data structures first.
+
+Use separate branches or isolated workspaces where supported.
+
+The orchestrator must integrate work through reviewed changes.
+
+---
+
+PHASE 4: COMPLETE FEATURE IMPLEMENTATION
+
+Every feature must have:
+
+1. Research.
+2. Technical design.
+3. Implementation.
+4. Unit testing.
+5. Integration testing.
+6. Error handling.
+7. Logging.
+8. Documentation.
+9. Verification.
+
+Video management
+
+Support:
+
+- CCTV streams.
+- RTSP sources.
+- Local video files.
+- Supported webcam sources.
+
+Include connection status, reconnection handling, processing status and error messages.
+
+Object detection
+
+Detect road users and return:
+
+- Object class.
+- Confidence.
+- Bounding box.
+- Frame timestamp.
+
+Tracking
+
+Return:
+
+- Persistent track ID.
+- Class.
+- Position history.
+- Estimated velocity.
+- Direction.
+- Tracking confidence where supported.
+
+Calibration
+
+Provide an interactive calibration workflow:
+
+- Select four road points.
+- Assign real-world distances.
+- Generate homography.
+- Save calibration profile.
+- Validate the transformation.
+- Reuse calibration for the same camera.
+
+Never assume that pixel distances directly represent real-world distances.
+
+TTC
+
+Implement mathematically correct TTC calculations.
+
+Handle:
+
+- Relative position.
+- Relative velocity.
+- Closest point of approach.
+- Time to closest approach.
+- Minimum separation distance.
+
+PET
+
+Implement a documented PET calculation based on road-space occupancy and conflict-zone entry/exit times.
+
+Handle missing and noisy trajectories.
+
+Risk score
+
+Generate an interpretable score from 0 to 100.
+
+Provide:
+
+- Risk category.
+- Contributing factors.
+- TTC.
+- PET.
+- Relative speed.
+- Minimum distance.
+- Confidence.
+- Event timestamp.
+
+Initial categories:
+
+- LOW: 0–39
+- MEDIUM: 40–69
+- HIGH: 70–100
+
+Treat these as initial thresholds, not scientifically validated universal boundaries.
+
+Event management
+
+Every event should have:
+
+- Unique event ID.
+- Camera ID.
+- Timestamp.
+- Involved track IDs.
+- Road-user classes.
+- TTC.
+- PET.
+- Minimum distance.
+- Risk score.
+- Risk category.
+- Supporting evidence.
+- Processing status.
+
+Dashboard
+
+All displayed data must come from actual backend outputs.
+
+Provide clear separation between:
+
+- Live monitoring.
+- Historical events.
+- Analytics.
+- Configuration.
+- System health.
+
+---
+
+PHASE 5: README AS THE PROJECT KNOWLEDGE BASE
+
+IMPORTANT: README IS NOT JUST A BASIC INSTALLATION FILE.
+
+Maintain README.md as the central project knowledge document.
+
+It must contain:
+
+1. Project overview.
+2. Project objectives.
+3. Complete architecture.
+4. System requirements.
+5. Technology stack.
+6. Folder structure.
+7. Complete installation procedure.
+8. Environment configuration.
+9. Database setup.
+10. Model setup.
+11. Video source configuration.
+12. Camera calibration workflow.
+13. Detection workflow.
+14. Tracking workflow.
+15. TTC calculation workflow.
+16. PET calculation workflow.
+17. Risk scoring workflow.
+18. Backend workflow.
+19. Frontend workflow.
+20. API documentation.
+21. Database schema.
+22. Feature documentation.
+23. Agent responsibilities.
+24. Agent task status.
+25. Testing procedures.
+26. Evaluation results.
+27. Known limitations.
+28. Troubleshooting.
+29. Deployment instructions.
+30. Future roadmap.
+
+Mandatory documentation files
+
+README.md
+AGENTS.md
+ARCHITECTURE.md
+API_DOCUMENTATION.md
+DATABASE_SCHEMA.md
+FEATURES.md
+WORKFLOW.md
+DEVELOPMENT_LOG.md
+CHANGELOG.md
+CONTRIBUTING.md
+TESTING.md
+ROADMAP.md
+.env.example
+
+Documentation rules
+
+Whenever a feature is implemented or modified:
+
+- Update its documentation.
+- Update the relevant workflow.
+- Record important technical decisions.
+- Record changed files.
+- Record dependencies.
+- Record test results.
+- Record known limitations.
+- Update the changelog.
+
+Never leave documentation outdated.
+
+---
+
+PHASE 6: END-TO-END WORKFLOW
+
+The final application must support this complete workflow:
+
+1. User opens RoadGuard AI.
+2. User adds a camera or uploads a video.
+3. System validates the video source.
+4. Frames are extracted.
+5. YOLO detects road users.
+6. Tracking assigns persistent IDs.
+7. Object coordinates are calibrated.
+8. Speed and direction are estimated.
+9. Trajectories are analyzed.
+10. TTC and PET are calculated.
+11. Potential conflicts are identified.
+12. Risk scores are generated.
+13. Events are saved in the database.
+14. Dashboard receives real-time updates.
+15. User can inspect conflict details.
+16. User can view historical analytics.
+17. User can export event reports.
+
+The workflow must work from beginning to end, not just as disconnected modules.
+
+---
+
+PHASE 7: FINAL VALIDATION
+
+Before declaring the project complete:
+
+- Run the complete application.
+- Test every major feature.
+- Test all APIs.
+- Test database persistence.
+- Test video upload.
+- Test live stream handling.
+- Test calibration.
+- Test TTC and PET.
+- Test risk scoring.
+- Test event creation.
+- Test dashboard updates.
+- Test CSV exports.
+- Test error recovery.
+- Verify README instructions on a clean setup.
+
+Create a final report containing:
+
+- Implemented features.
+- Pending features.
+- Test results.
+- Known limitations.
+- Performance measurements.
+- Deployment instructions.
+- Future improvements.
+
+Do not mark a feature as BUILT unless it has been implemented and verified.
+
+---
+
+STRICT DEVELOPMENT RULES
+
+1. Research first, code second.
+2. Use all 10 specialized agents.
+3. Parallelize independent tasks.
+4. Do not create fake functionality.
+5. Do not use mock AI in the production pipeline.
+6. Do not fabricate accuracy or performance results.
+7. Do not silently skip features.
+8. Do not overwrite working modules without reviewing them.
+9. Keep the architecture modular.
+10. Keep the README and workflow documentation updated.
+11. Use real data wherever available.
+12. Handle exceptions properly.
+13. Write automated tests.
+14. Maintain reproducible configuration.
+15. Verify all integrations.
+16. Preserve existing useful functionality.
+17. Maintain a clear development log.
+
+FINAL MISSION
+
+Deliver a complete, functional, research-backed RoadGuard AI platform.
+
+The final result should be a professional traffic intelligence system capable of analyzing road videos, tracking road users, measuring traffic conflicts, predicting near-miss risk and presenting actionable safety analytics.
+
+Do not stop after generating code.
+
+Research → Plan → Parallel Development → Integration → Testing → Documentation → Deployment → Final Verification.
+
+Continue until every agreed feature is either verified as implemented or explicitly documented as pending.
