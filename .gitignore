@@ -41,3 +41,6 @@ logs/
 .DS_Store
 .idea/
 .vscode/
+
+# TS build info
+frontend/tsconfig.tsbuildinfo
