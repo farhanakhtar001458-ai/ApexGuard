@@ -51,6 +51,8 @@ async def detect_browser_frame(file: UploadFile = File(...)) -> dict:
     if not raw: raise HTTPException(422, "empty camera frame")
     if len(raw) > 8 * 1024 * 1024: raise HTTPException(413, "camera frame exceeds 8 MB")
     image = cv2.imdecode(np.frombuffer(raw, dtype=np.uint8), cv2.IMREAD_COLOR)
+    if image is not None and (image.shape[1] > 1920 or image.shape[0] > 1080):
+        raise HTTPException(413, "camera frame dimensions exceed 1920x1080")
     if image is None: raise HTTPException(422, "invalid image frame")
     detector, detail = try_get_detector()
     if detector is None: raise HTTPException(503, f"detector unavailable: {detail}")
@@ -92,6 +94,12 @@ def test_camera(camera_id: int, db: Session = Depends(get_db)) -> CameraTestResu
     row = db.get(Camera, camera_id)
     if row is None:
         raise HTTPException(404, "camera not found")
+    if row.source_type == "webcam":
+        detail = "Server webcam indexes are only available when RoadGuard runs on the same computer. For a phone camera with Render, use the Mobile browser camera panel."
+        row.status = "unknown"
+        row.status_detail = detail
+        db.commit()
+        return CameraTestResult(ok=False, detail=detail)
     try:
         src = open_source(row.source_type, row.source_uri)
         try:
