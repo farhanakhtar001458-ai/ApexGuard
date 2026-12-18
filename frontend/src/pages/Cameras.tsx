@@ -1,7 +1,7 @@
 // Camera management: add/edit/remove, RTSP/file/webcam config, status,
 // connection diagnostics (real test endpoint), calibration binding.
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Pencil, Plus, Trash2, Wifi, WifiOff } from 'lucide-react';
 import { api } from '../api/client';
 import { fmtTime, toast, usePoll } from '../api/hooks';
@@ -97,7 +97,7 @@ export default function Cameras() {
                       onChange={(e) => setEditing({ ...editing, source_type: e.target.value as CameraSourceType })}>
                 <option value="file">Video file (upload)</option>
                 <option value="rtsp">RTSP stream</option>
-                <option value="webcam">Local webcam</option>
+                <option value="webcam">Server webcam (local development only)</option>
               </select>
             </div>
             <div>
@@ -109,7 +109,7 @@ export default function Cameras() {
               <input id="cam-uri" className="input mono" value={editing.source_uri ?? ''}
                      onChange={(e) => setEditing({ ...editing, source_uri: e.target.value })}
                      placeholder={editing.source_type === 'rtsp' ? 'rtsp://user:pass@192.168.1.10:554/stream1'
-                       : editing.source_type === 'webcam' ? '0'
+                       : editing.source_type === 'webcam' ? '0 (local server only)'
                        : '/path/to/video.mp4  (or upload via Video Analysis)'} />
               {editing.source_type === 'rtsp' && (
                 <div className="tiny muted" style={{ marginTop: 4 }}>
@@ -248,6 +248,10 @@ function MobileCameraPanel() {
   const [fps, setFps] = useState(0);
   const [inferMs, setInferMs] = useState(0);
   const [detections, setDetections] = useState<Array<{cls:string;conf:number;x1:number;y1:number;x2:number;y2:number}>>([]);
+  useEffect(() => () => {
+    if (timerRef.current !== null) window.clearInterval(timerRef.current);
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+  }, []);
   const stop = () => {
     if (timerRef.current !== null) window.clearInterval(timerRef.current);
     timerRef.current = null;
