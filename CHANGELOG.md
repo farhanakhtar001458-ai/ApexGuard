@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0] — 2026-12-18 — Hosted deployment preparation (in progress)
+### Added
+- Optional Neon/PostgreSQL support via `ROADGUARD_DATABASE_URL` and psycopg 3; SQLite remains the default for local development and tests.
+- PostgreSQL JSONB/Gin index for event risk payloads.
+- Configurable frontend API origin (`VITE_API_BASE_URL`) for Render REST/WebSocket connections.
+- Docker image build now fetches and validates the baseline YOLOv8n ONNX weights.
+- Isolated deployment branch, Neon project, Render Docker service, and Vercel staging project.
+### Notes
+- Deployment is not yet verified: Render's Neon secret is not configured and persistent upload/evidence storage is unresolved.
+
+
 All notable changes to RoadGuard AI. Format loosely follows Keep a Changelog;
 versions are milestone-based (pre-1.0).
 
