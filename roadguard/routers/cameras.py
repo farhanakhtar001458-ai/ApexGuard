@@ -4,12 +4,15 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException
+import cv2
+import numpy as np
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from roadguard.db.database import get_db
 from roadguard.db.models import Camera
+from roadguard.detection.detector import try_get_detector
 from roadguard.pipeline.sources import SourceError, open_source
 from roadguard.schemas import CameraIn, CameraOut, CameraTestResult
 
@@ -38,6 +41,23 @@ def create_camera(body: CameraIn, db: Session = Depends(get_db)) -> CameraOut:  
     db.refresh(row)
     return _out(row)
 
+
+@router.post("/cameras/browser/detect")
+async def detect_browser_frame(file: UploadFile = File(...)) -> dict:
+    """Run YOLO on a JPEG frame captured by a user browser; never opens server webcam."""
+    if file.content_type not in {"image/jpeg", "image/png", "image/webp"}:
+        raise HTTPException(415, "send a JPEG, PNG, or WebP camera frame")
+    raw = await file.read(8 * 1024 * 1024 + 1)
+    if not raw: raise HTTPException(422, "empty camera frame")
+    if len(raw) > 8 * 1024 * 1024: raise HTTPException(413, "camera frame exceeds 8 MB")
+    image = cv2.imdecode(np.frombuffer(raw, dtype=np.uint8), cv2.IMREAD_COLOR)
+    if image is not None and (image.shape[1] > 1920 or image.shape[0] > 1080):
+        raise HTTPException(413, "camera frame dimensions exceed 1920x1080")
+    if image is None: raise HTTPException(422, "invalid image frame")
+    detector, detail = try_get_detector()
+    if detector is None: raise HTTPException(503, f"detector unavailable: {detail}")
+    detections = detector.detect(image)
+    return {"detections": [d.model_dump() for d in detections], "infer_ms": round(detector.last_infer_ms, 1), "width": int(image.shape[1]), "height": int(image.shape[0])}
 
 @router.get("/cameras/{camera_id}", response_model=CameraOut)
 def get_camera(camera_id: int, db: Session = Depends(get_db)) -> CameraOut:  # noqa: B008
@@ -74,6 +94,12 @@ def test_camera(camera_id: int, db: Session = Depends(get_db)) -> CameraTestResu
     row = db.get(Camera, camera_id)
     if row is None:
         raise HTTPException(404, "camera not found")
+    if row.source_type == "webcam":
+        detail = "Server webcam indexes are only available when RoadGuard runs on the same computer. For a phone camera with Render, use the Mobile browser camera panel."
+        row.status = "unknown"
+        row.status_detail = detail
+        db.commit()
+        return CameraTestResult(ok=False, detail=detail)
     try:
         src = open_source(row.source_type, row.source_uri)
         try:

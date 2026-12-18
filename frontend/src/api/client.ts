@@ -54,6 +54,12 @@ export const api = {
   testCamera: (id: number) =>
     req<{ ok: boolean; detail: string; width?: number; height?: number; fps?: number }>(
       `/api/cameras/${id}/test`, { method: 'POST' }),
+  detectBrowserFrame: async (blob: Blob) => {
+    const form = new FormData(); form.append('file', blob, 'mobile-camera.jpg');
+    const res = await fetch(apiUrl('/api/cameras/browser/detect'), { method: 'POST', body: form });
+    if (!res.ok) { let detail=res.statusText; try { detail=(await res.json()).detail ?? detail; } catch { /* keep status */ } throw new ApiError(res.status, detail); }
+    return res.json() as Promise<{detections:Array<{cls:string;conf:number;x1:number;y1:number;x2:number;y2:number}>;infer_ms:number;width:number;height:number}>;
+  },
 
   // calibration
   profiles: () => req<CalibrationProfile[]>('/api/calibration/profiles'),
