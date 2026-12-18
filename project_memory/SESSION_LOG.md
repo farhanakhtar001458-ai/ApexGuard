@@ -56,3 +56,12 @@ SESSION ID: 2026-12-18-docs-memory-docker
   docs sizes >40 bytes (checker `mandatory_docs`)
 - **Open items:** Docker image build (no daemon in sandbox), browser QA
 - **Next session should:** follow `project_memory/NEXT_ACTIONS.md` in order
+
+
+SESSION ID: 2026-12-18-neon-deployment
+- **Objective:** prepare an isolated RoadGuard deployment using Neon PostgreSQL, Render Docker, and Vercel.
+- **Changes:** added optional `ROADGUARD_DATABASE_URL` support while retaining SQLite as the local/test default; added psycopg 3; configured PostgreSQL JSONB/Gin indexing for event risk data; routed frontend REST, upload, frame fallback, and WebSocket traffic through `VITE_API_BASE_URL`; added Vite env typings; Docker image now fetches and validates the baseline ONNX model.
+- **Infrastructure:** created Neon project `roadguard-ai` (PostgreSQL 17, Singapore) with database `roadguard`; created Render free Docker service `roadguard-ai-api`; created Vercel project `roadguard-ai` and a staging deployment.
+- **Evidence:** Vercel staging deployment reached READY at `roadguard-b5kb4vgst-farhanakhtar001458-ai.vercel.app`. Render Docker build was still in progress/queued at session end. Neon project and empty database are provisioned; application tables have not yet been created by the backend.
+- **Open items:** set the Neon connection string as Render secret `ROADGUARD_DATABASE_URL` (credential transfer through the deployment connector was blocked; enter it directly in Render Dashboard); verify Render build/startup and PostgreSQL tables; decide on persistent storage for uploads/evidence; run backend tests, memory checker, and browser/WS QA. No changes to `main` or existing Vendora/Civic Eye projects.
+- **Next session should:** configure the Render secret, complete Render deployment, verify `/api/health` and Neon tables, then finish storage and end-to-end QA before merging.
