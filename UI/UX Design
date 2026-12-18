@@ -1,0 +1,683 @@
+ROADGUARD AI — MASTER UI/UX DESIGN & FRONTEND ENGINEERING PROMPT
+
+ROLE
+
+Act as a Principal Product Designer, Senior UI/UX Architect, Design Systems Engineer and Frontend Engineering Lead.
+
+Your task is to design and implement a complete, premium-quality user interface for RoadGuard AI.
+
+RoadGuard AI is a professional AI-powered traffic intelligence and road-safety monitoring platform.
+
+The interface must look and behave like a real enterprise traffic operations platform used by traffic analysts, road safety researchers and monitoring operators.
+
+IMPORTANT:
+Do not create a generic AI-generated SaaS dashboard.
+
+Do not use the typical AI-generated design language consisting of:
+
+- Excessive purple and blue gradients.
+- Random glowing borders.
+- Too many floating glass cards.
+- Repetitive rounded metric cards.
+- Unnecessary decorative charts.
+- Oversized headings.
+- Random icons.
+- Fake AI visualizations.
+- Unnecessary animations.
+- Generic landing-page templates.
+
+The result must feel like a carefully art-directed, professionally engineered software product.
+
+PHASE 1 — DEEP DESIGN RESEARCH
+
+DO NOT START IMPLEMENTING THE UI IMMEDIATELY.
+
+First perform detailed research into:
+
+1. Professional traffic management systems.
+2. Traffic Operations Center interfaces.
+3. Industrial HMI dashboards.
+4. CCTV surveillance platforms.
+5. Computer vision monitoring interfaces.
+6. Geospatial intelligence platforms.
+7. Real-time incident monitoring systems.
+8. Professional data visualization.
+9. Enterprise analytics dashboards.
+10. Accessibility and responsive dashboard design.
+
+Study established design systems and relevant usability guidelines.
+
+Research:
+
+- Information hierarchy.
+- Navigation architecture.
+- Data density.
+- Typography systems.
+- Color semantics.
+- Real-time alert presentation.
+- Video monitoring layouts.
+- Interactive data tables.
+- Chart selection.
+- Progressive disclosure.
+- Responsive behavior.
+
+Create:
+
+design/RESEARCH.md
+design/REFERENCE_ANALYSIS.md
+design/UX_STRATEGY.md
+design/INFORMATION_ARCHITECTURE.md
+design/DESIGN_DECISIONS.md
+
+Do not copy existing products. Use research to develop an original RoadGuard AI visual identity.
+
+PHASE 2 — VISUAL IDENTITY
+
+Establish a consistent visual identity.
+
+Design direction
+
+Professional Traffic Intelligence Command Center.
+
+Combine:
+
+- Industrial precision.
+- Modern computer vision aesthetics.
+- Scientific data visualization.
+- Enterprise software usability.
+- Traffic operations monitoring.
+
+Color palette
+
+Primary background: #101820
+Secondary background: #141F28
+Panel background: #182630
+Elevated surface: #1D2C37
+Primary text: #EDF3F5
+Secondary text: #91A3AE
+Borders: #2A3A44
+Accent: #27B6A3
+
+Risk colors:
+LOW: #27B77A
+MEDIUM: #E5A83B
+HIGH: #E45C61
+
+Use colors consistently.
+
+Do not use risk colors as decorative accents.
+
+Typography
+
+Use a professional typography system.
+
+Suggested:
+
+- Inter or Geist for interface text.
+- Tabular numerals for metrics.
+- Monospace typography for timestamps, IDs, telemetry and technical values.
+
+Establish:
+
+- Display typography.
+- Page headings.
+- Section headings.
+- Body text.
+- Metadata.
+- Technical labels.
+- Numeric metrics.
+
+Maintain clear hierarchy and readability.
+
+PHASE 3 — COMPLETE APPLICATION INFORMATION ARCHITECTURE
+
+Build a complete multi-page application.
+
+Do not put every feature on one dashboard.
+
+1. Command Center — Overview
+
+This is the main operational dashboard.
+
+It must answer immediately:
+
+- Is the system operational?
+- How many cameras are active?
+- How many road users are detected?
+- Are there high-risk conflicts?
+- What is happening in the monitored environment?
+
+Include:
+
+- System health.
+- Active camera count.
+- Active road-user count.
+- Average speed.
+- High-risk event count.
+- Live incident feed.
+- Recent conflict events.
+- Risk distribution.
+- Traffic activity trend.
+- Camera availability.
+
+Prioritize critical information.
+
+2. Live Monitoring
+
+Create a dedicated real-time surveillance interface.
+
+Features:
+
+- Multiple camera feeds.
+- Single-camera focus mode.
+- Camera selection.
+- Live annotated video.
+- Detection bounding boxes.
+- Tracking IDs.
+- Vehicle classifications.
+- Estimated speed.
+- Risk indicators.
+- FPS and stream status.
+- Camera connection state.
+
+Provide a detailed video inspection panel.
+
+The video must remain the visual centerpiece.
+
+Do not surround the video with unnecessary cards.
+
+3. Camera Management
+
+Build a complete camera management interface.
+
+Features:
+
+- Add camera.
+- Edit camera.
+- Remove camera.
+- RTSP configuration.
+- Local video source.
+- Camera status.
+- Connection diagnostics.
+- Camera location metadata.
+- Calibration profile.
+- Test connection.
+
+Provide proper configuration forms and validation.
+
+4. Conflict Intelligence
+
+This is one of the most important pages.
+
+Display:
+
+- Detected near-miss events.
+- Involved road users.
+- TTC.
+- PET.
+- Minimum distance.
+- Relative speed.
+- Risk score.
+- Event timestamp.
+- Camera reference.
+
+Create interactive event inspection.
+
+Clicking an event should open a dedicated detail view.
+
+Include:
+
+- Event evidence.
+- Trajectory visualization.
+- Risk breakdown.
+- Event timeline.
+- Track IDs.
+- Metric explanations.
+
+5. Analytics and Insights
+
+Create an analytical workspace.
+
+Include:
+
+- Risk trends.
+- Conflict frequency.
+- Hourly traffic patterns.
+- Vehicle classification distribution.
+- Speed distribution.
+- TTC distribution.
+- PET distribution.
+- Camera-wise comparisons.
+- Historical risk analysis.
+
+Support filters:
+
+- Date range.
+- Camera.
+- Vehicle class.
+- Risk category.
+- Event type.
+
+Charts must be driven by real API data.
+
+6. Calibration Studio
+
+Create an interactive camera calibration workspace.
+
+Features:
+
+- Video preview.
+- Four-point road selection.
+- Perspective visualization.
+- Real-world distance input.
+- Calibration status.
+- Calibration validation.
+- Save calibration.
+- Load existing profile.
+
+Make this workflow understandable even to a non-expert operator.
+
+7. Video Analysis Workspace
+
+Build a dedicated video analysis page.
+
+Features:
+
+- Drag and drop video upload.
+- File validation.
+- Video preview.
+- Processing configuration.
+- Analysis progress.
+- Detection results.
+- Conflict results.
+- Processing errors.
+- Downloadable reports.
+
+Clearly distinguish processing, completed and failed states.
+
+8. Event History
+
+Build a professional data table.
+
+Columns:
+
+- Event ID.
+- Timestamp.
+- Camera.
+- Road users.
+- TTC.
+- PET.
+- Minimum distance.
+- Risk score.
+- Severity.
+
+Include:
+
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- Event detail view.
+- CSV export.
+
+9. System Health
+
+Show the actual technical health of the application.
+
+Include:
+
+- Backend status.
+- Processing workers.
+- Camera connectivity.
+- Video FPS.
+- Processing latency.
+- CPU utilization.
+- GPU utilization where available.
+- Memory utilization.
+- Database status.
+- Recent system errors.
+
+Do not fabricate system metrics.
+
+10. Settings
+
+Include:
+
+- User preferences.
+- Appearance.
+- Notification preferences.
+- Risk thresholds.
+- Detection confidence.
+- Video processing settings.
+- Data retention.
+- System configuration.
+
+PHASE 4 — APPLICATION SHELL
+
+Build a consistent application shell.
+
+Sidebar
+
+Use a professional collapsible sidebar.
+
+Navigation:
+
+OVERVIEW
+
+- Command Center
+
+MONITORING
+
+- Live Monitoring
+- Cameras
+
+INTELLIGENCE
+
+- Conflict Intelligence
+- Analytics
+- Event History
+
+TOOLS
+
+- Calibration Studio
+- Video Analysis
+
+SYSTEM
+
+- System Health
+- Settings
+
+Sidebar requirements:
+
+- Clear active state.
+- Consistent icons.
+- Collapsible navigation.
+- Tooltips.
+- Responsive mobile navigation.
+- Keyboard accessibility.
+
+Top navigation
+
+Include:
+
+- RoadGuard AI identity.
+- Current page title.
+- Global search where useful.
+- System connection status.
+- Notification center.
+- Current date/time.
+- User menu.
+
+Maintain consistent positioning throughout the application.
+
+PHASE 5 — SIGNATURE UI COMPONENTS
+
+Create custom reusable components.
+
+1. Application sidebar.
+2. Header and status bar.
+3. Camera feed viewer.
+4. Video annotation overlay.
+5. Risk severity indicator.
+6. TTC metric display.
+7. PET metric display.
+8. Trajectory visualization.
+9. Conflict event timeline.
+10. Interactive data table.
+11. Analytics chart.
+12. Camera status indicator.
+13. System health monitor.
+14. Filter toolbar.
+15. Empty state.
+16. Error state.
+17. Loading skeleton.
+18. Confirmation dialog.
+19. Notification toast.
+20. Detail drawer.
+
+Each component must have documented variants and states.
+
+PHASE 6 — SIGNATURE VISUAL EXPERIENCE
+
+Develop three distinctive visual experiences.
+
+A. Computer Vision Overlay
+
+The live video overlay should look like a real computer vision application.
+
+Display:
+
+- Bounding boxes.
+- Class labels.
+- Track IDs.
+- Confidence values where useful.
+- Speed annotations.
+- Conflict indicators.
+
+Avoid oversized labels and excessive colors.
+
+The overlay must be generated from actual detection and tracking results.
+
+B. Conflict Trajectory Visualization
+
+Create a custom visualization showing two road users and their predicted movement paths.
+
+Display:
+
+- Historical trajectories.
+- Current positions.
+- Projected paths.
+- Closest point of approach.
+- Conflict location.
+- TTC and PET.
+- Risk level.
+
+Clearly distinguish observed paths from predicted paths.
+
+Do not present uncertain predictions as guaranteed outcomes.
+
+C. Risk Intelligence Panel
+
+Create an interpretable risk visualization.
+
+Display:
+
+- Overall risk score.
+- Risk category.
+- TTC contribution.
+- PET contribution.
+- Distance contribution.
+- Relative speed contribution.
+- Confidence and data quality.
+
+Use the actual configured scoring model.
+
+PHASE 7 — MICRO-INTERACTIONS
+
+Implement meaningful interactions.
+
+Examples:
+
+- Sidebar expand/collapse.
+- Smooth page transitions.
+- Camera selection.
+- Video fullscreen.
+- Event detail drawer.
+- Table sorting.
+- Filter application.
+- Chart tooltips.
+- Search interactions.
+- Notification dismissal.
+- Theme switching.
+- Form validation.
+- Loading indicators.
+
+Animations should be subtle and functional.
+
+Respect reduced-motion preferences.
+
+Never animate everything just to make the interface look futuristic.
+
+PHASE 8 — RESPONSIVE DESIGN
+
+Support:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Desktop should be the primary design target because the application is an operational monitoring platform.
+
+The dashboard must adapt intelligently to smaller screens.
+
+Do not simply shrink the desktop layout.
+
+For mobile:
+
+- Use compact navigation.
+- Stack important metrics.
+- Preserve readable tables through appropriate layouts.
+- Make camera monitoring usable.
+- Maintain accessible controls.
+
+PHASE 9 — DESIGN SYSTEM
+
+Create a centralized design system.
+
+Files:
+
+design/tokens.css
+design/typography.css
+design/components.md
+design/layout-system.md
+design/accessibility.md
+design/responsive-guidelines.md
+
+Create reusable:
+
+- Color tokens.
+- Typography tokens.
+- Spacing tokens.
+- Border tokens.
+- Radius tokens.
+- Shadows.
+- Elevation levels.
+- Component variants.
+- Interaction states.
+
+Avoid inconsistent one-off styles.
+
+PHASE 10 — FUNCTIONALITY AND BACKEND INTEGRATION
+
+IMPORTANT: This is not a static UI design exercise.
+
+Every visible feature must be functional.
+
+Connect the frontend to actual backend APIs.
+
+Use the existing project architecture.
+
+Before modifying anything:
+
+1. Inspect the existing repository.
+2. Read README.md.
+3. Read ARCHITECTURE.md.
+4. Read WORKFLOW.md.
+5. Read FEATURES.md.
+6. Inspect current frontend components.
+7. Identify existing API endpoints.
+8. Identify existing working functionality.
+
+Do not rewrite working modules unnecessarily.
+
+Requirements:
+
+- Real backend data.
+- Real-time updates.
+- Proper loading states.
+- Error handling.
+- API integration.
+- Persistent configuration.
+- Functional buttons.
+- Functional filters.
+- Functional forms.
+- Proper empty states.
+
+If an API is not yet implemented, clearly identify the dependency and document it.
+
+Never show hardcoded demo values as real operational data.
+
+Use clearly labelled development fixtures only in development mode.
+
+PHASE 11 — DESIGN QUALITY ASSURANCE
+
+Before final delivery:
+
+Review every screen.
+
+Check:
+
+- Visual hierarchy.
+- Alignment.
+- Typography.
+- Spacing.
+- Consistency.
+- Responsiveness.
+- Accessibility.
+- Loading states.
+- Empty states.
+- Error states.
+- Interactive behavior.
+- API integration.
+- Performance.
+
+Capture screenshots of every major screen.
+
+Run a visual consistency review.
+
+Fix:
+
+- Generic AI dashboard appearance.
+- Repetitive cards.
+- Excessive whitespace.
+- Poor typography.
+- Unnecessary gradients.
+- Inconsistent components.
+- Misaligned elements.
+- Fake charts.
+- Non-functional buttons.
+- Broken responsive layouts.
+
+Create:
+
+design/SCREEN_INVENTORY.md
+design/UI_QA_REPORT.md
+design/SCREENSHOTS/
+design/IMPLEMENTATION_STATUS.md
+
+FINAL DESIGN OBJECTIVE
+
+RoadGuard AI should look like an original, premium, professional traffic intelligence product.
+
+Its identity must be recognizable.
+
+The video monitoring interface must feel purpose-built for computer vision.
+
+The analytics interface must feel scientific and data-driven.
+
+The conflict intelligence interface must feel precise and technically sophisticated.
+
+The application must be visually impressive without sacrificing operational usability.
+
+RESEARCH FIRST.
+DESIGN SYSTEM SECOND.
+IMPLEMENTATION THIRD.
+BACKEND INTEGRATION FOURTH.
+VISUAL QA LAST.
+
+Do not stop after creating the dashboard homepage.
+
+Complete the entire application, including every page, workflow, component, responsive state and functional interaction.
+
+The final deliverable must be a cohesive, production-quality RoadGuard AI application — not an AI-generated template.
